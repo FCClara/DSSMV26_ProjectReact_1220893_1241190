@@ -4,6 +4,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import BemVindo from '../screens/bemVindo';
 import HomeScreen from '../screens/homeScreen';
 import CriarTipo from '../screens/criarTipo';
+import CriarFornecedor from "../screens/criarFornecedor";
 
 const Stack = createNativeStackNavigator();
 
@@ -18,6 +19,8 @@ export default function AppNavigator() {
         />
         <Stack.Screen name="Home" component={HomeScreen} />
         <Stack.Screen name="CriarTipo" component={CriarTipo} options={{title: 'Criar Tipo' }} />
+        <Stack.Screen name="CriarFornecedor" component={CriarFornecedor} options={{title: 'Criar Fornecedor' }} />
+
 
       </Stack.Navigator>
     </NavigationContainer>
