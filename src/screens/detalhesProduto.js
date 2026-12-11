@@ -1,7 +1,7 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet,Button } from 'react-native';
 
-export default function DetalheProduto({ route }) {
+export default function DetalheProduto({ route, navigation }) {
   const { produto } = route.params; // ta a ler o produto que foi enviado da tela de listaProdutos, como parametro
 
   const tipo = Array.isArray(produto.tipo) ? produto.tipo[0] : produto.tipo;
@@ -13,13 +13,13 @@ export default function DetalheProduto({ route }) {
       <Text style={styles.label}>
         Tipo: {tipo ? tipo.tipo : 'Sem tipo'}
       </Text>
-      <Text> Preço: {produto.preco}</Text>
-      <Text> Quantidade Armazém: {produto.quantidadeArmazem}</Text>
-      <Text> Quantidade Montra: {produto.quantidadeMontra}</Text>
+      <Text>Preço: {produto.preco}</Text>
+      <Text>Quantidade Armazém: {produto.quantidadeArmazem}</Text>
+      <Text>Quantidade Montra: {produto.quantidadeMontra}</Text>
       <Text style={styles.label}>
         Fornecedor: {fornecedor ? fornecedor.nome : 'Sem fornecedor'}
       </Text>
-
+      <Button title="Historico" onPress={() => navigation.navigate('HistoricoProduto', { produto })} />
     </View>
   );
 }

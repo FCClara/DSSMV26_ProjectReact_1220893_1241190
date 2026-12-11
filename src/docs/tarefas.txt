@@ -9,3 +9,4 @@ Apenas existe Dono, e ele consegue:
 -adicionar fornecedor
 
 -mover produto
+-historico produto
