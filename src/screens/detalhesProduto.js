@@ -4,10 +4,22 @@ import { View, Text, StyleSheet } from 'react-native';
 export default function DetalheProduto({ route }) {
   const { produto } = route.params; // ta a ler o produto que foi enviado da tela de listaProdutos, como parametro
 
+  const tipo = Array.isArray(produto.tipo) ? produto.tipo[0] : produto.tipo;
+  const fornecedor = Array.isArray(produto.fornecedor) ? produto.fornecedor[0] : produto.fornecedor;
+
   return (
     <View style={styles.container}>
       <Text style={styles.title}>{produto.nome}</Text>
-      {/* adicionar os outros campos do produto aqui que queremos */}
+      <Text style={styles.label}>
+        Tipo: {tipo ? tipo.tipo : 'Sem tipo'}
+      </Text>
+      <Text> Preço: {produto.preco}</Text>
+      <Text> Quantidade Armazém: {produto.quantidadeArmazem}</Text>
+      <Text> Quantidade Montra: {produto.quantidadeMontra}</Text>
+      <Text style={styles.label}>
+        Fornecedor: {fornecedor ? fornecedor.nome : 'Sem fornecedor'}
+      </Text>
+
     </View>
   );
 }

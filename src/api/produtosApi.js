@@ -3,7 +3,7 @@ import { BASE_URL, API_KEY } from '../docs/apikeys';
 //fetch é um get
 
 export async function fetchProdutos() {
-  const response = await fetch(`${BASE_URL}/produto`, {
+  const response = await fetch(`${BASE_URL}/produto?fetchchildren=true`, {
     headers: {
       'Content-Type': 'application/json',
       'x-apikey': API_KEY,
