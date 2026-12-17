@@ -1,15 +1,67 @@
-import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, StyleSheet, TextInput, Button, ActivityIndicator } from 'react-native';
+import { adicionarTipo } from '../actions/adicionarTipoActions'; // faz o POST à API
 
-export default function CriarTipo() {
+export default function AdicionarTipo() {
+  const [nome, setNome] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [mensagem, setMensagem] = useState(null); // { texto, erro }
+
+  const guardar = async () => {
+    const valor = nome.trim();
+    if (!valor) {
+      setMensagem({ texto: 'Escreve o nome do tipo.', erro: true });
+      return;
+    }
+
+    setSaving(true);
+    setMensagem(null);
+    try {
+      await adicionarTipo(valor);
+      setNome(''); // limpa o campo para poder adicionar outro
+      setMensagem({ texto: `Tipo "${valor}" criado.`, erro: false });
+    } catch (e) {
+      setMensagem({ texto: e.message, erro: true });
+    } finally {
+      setSaving(false);
+    }
+  };
+
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Criar Tipo</Text>
+      <Text style={styles.title}>Adicionar Tipo</Text>
+      <TextInput
+        style={styles.input}
+        placeholder="Nome do tipo"
+        value={nome}
+        onChangeText={setNome}
+        editable={!saving}
+        onSubmitEditing={guardar}
+      />
+      {saving ? (
+        <ActivityIndicator />
+      ) : (
+        <Button title="Guardar" onPress={guardar} />
+      )}
+      {mensagem && (
+        <Text style={[styles.mensagem, mensagem.erro && styles.erro]}>
+          {mensagem.texto}
+        </Text>
+      )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  title: { fontSize: 28 },
+  container: { flex: 1, justifyContent: 'center', padding: 16 },
+  title: { fontSize: 28, textAlign: 'center', marginBottom: 24 },
+  input: {
+    borderWidth: 1,
+    borderColor: '#ccc',
+    borderRadius: 6,
+    padding: 10,
+    marginBottom: 12,
+  },
+  mensagem: { marginTop: 16, textAlign: 'center', color: 'green' },
+  erro: { color: 'red' },
 });
