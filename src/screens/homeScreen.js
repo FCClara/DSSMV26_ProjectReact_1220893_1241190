@@ -4,7 +4,7 @@ import { View, Text, StyleSheet, Button } from 'react-native';
 export default function HomeScreen({navigation}) {
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Home</Text>
+      {/* <Text style={styles.title}>Home</Text> */}
       <Button title="Criar Tipo" onPress={() => navigation.navigate('CriarTipo')} />
       <Button title="Criar Fornecedor" onPress={() => navigation.navigate('CriarFornecedor')} />
       <Button title="Lista de Produtos" onPress={() => navigation.navigate('ListaProdutos')} />

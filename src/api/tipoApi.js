@@ -19,3 +19,21 @@ export async function postTipo(nome) {
   }
   return response.json(); // RestDB devolve o documento criado, já com o _id
 }
+
+
+export async function fetchTipos() {
+  const response = await fetch(`${BASE_URL}/tipo`, {
+    headers: {
+      'Content-Type': 'application/json',
+      'x-apikey': API_KEY,
+      'cache-control': 'no-cache',
+    },
+  });
+
+  if (!response.ok) {
+    const body = await response.text();
+    console.log('RestDB response:', response.status, body);
+    throw new Error(`Erro ${response.status}: ${body}`);
+  }
+  return response.json(); 
+}

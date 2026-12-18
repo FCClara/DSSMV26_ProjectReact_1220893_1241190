@@ -17,10 +17,10 @@ export default function AppNavigator() {
       <Stack.Navigator initialRouteName="Welcome">
         <Stack.Screen
           name="Welcome"
-          component={BemVindo}
+          component={HomeScreen}
           options={{ headerShown: false }}
         />
-        <Stack.Screen name="Home" component={HomeScreen} options={{ title: '' }} />
+        {/*<Stack.Screen name="Home" component={HomeScreen} options={{ title: '' }} />*/}
         <Stack.Screen name="CriarTipo" component={CriarTipo} options={{title: '' }} />
         <Stack.Screen name="CriarFornecedor" component={CriarFornecedor} options={{title: '' }} />
         <Stack.Screen name="ListaProdutos" component={ListaProdutos} options={{title: ' ' }} />

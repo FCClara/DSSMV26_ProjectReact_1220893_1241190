@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TextInput, Button, ActivityIndicator } from 'react-native';
-import { adicionarTipo } from '../actions/adicionarTipoActions'; // faz o POST à API
+import { adicionarTipo } from '../actions/tipoActions'; // faz o POST à API
 
 export default function AdicionarTipo() {
   const [nome, setNome] = useState('');
