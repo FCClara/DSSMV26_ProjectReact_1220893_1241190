@@ -1,4 +1,4 @@
-import {BASE_URL, API_KEY} from '../docs/apikeys';
+import {BASE_URL, API_KEY} from '../config/apikeys';
 
 // POST para a base de dados
 
@@ -8,7 +8,7 @@ export async function postFornecedor(nome){
     headers:{
       'Content-Type': 'application/json',
       'x-apikey': API_KEY,
-      'cache-control': 'no_cache',
+      'cache-control': 'no-cache',
     },
     body: JSON.stringify({nome}),
   });

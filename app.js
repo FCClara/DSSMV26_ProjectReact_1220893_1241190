@@ -1,6 +1,7 @@
 import React from 'react';
 import AppNavigator from './src/navigation/appNavigator';
+import AppProvider from './src/context/AppProvider';
 
 export default function App() {
-  return <AppNavigator />;
+  return <AppProvider><AppNavigator /></AppProvider>;
 }

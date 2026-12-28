@@ -1,6 +1,6 @@
 import dispatcher from '../flux/dispatcher';
 import ActionTypes from '../flux/actionTypes';
-import { postTipo, fetchTipos } from '../api/tipoApi';
+import { postTipo, fetchTipos } from '../services/tipoApi';
 
 
 // Cria o tipo na BD. Se o POST falhar, o erro sobe para o ecrã tratar.

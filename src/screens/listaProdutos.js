@@ -1,11 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import {
   View, Text, StyleSheet, FlatList, ActivityIndicator, TouchableOpacity
 } from 'react-native';
-import produtosStore from '../store/produtosStore'; //guarda o estado da lista de produtos
-import tiposStore from '../store/tiposStore';
-import { carregarProdutos } from '../actions/produtosActions'; //vai buscar ao api
-import { carregarTipos } from '../actions/tipoActions';
+import AppContext from '../context/AppContext';
+import { carregarProdutos } from '../context/actions/produtosActions'; //vai buscar ao api
+import { carregarTipos } from '../context/actions/tiposActions';
 
 
 const getId = (tipos) => {
@@ -15,52 +14,37 @@ const getId = (tipos) => {
 
 export default function ListaProdutos({ navigation }) {
   // initializa como null, depois vai buscar o estado do store
-  //e quando muda o screen da reload
-  const [stateProdutos, setStateProdutos] = useState(produtosStore.getState());
-  const [stateTipos, setStateTipos] = useState(tiposStore.getState());
 
+  const { state, dispatch } = useContext(AppContext);
+  const { data: produtos, loading, error } = state.produtos;
+  const { data: tipos, loading: loadingTipos, error: errorTipos } = state.tipos;
+
+  // estado local: só interessa a este ecrã
   const [tipoSelecionado, setTipoSelecionado] = useState(''); // '' = todos os tipos
-  const [tipoNome, setTipoNome] = useState('Todos os Tipos'); // dropdown aberto ou fechado
   const [aberto, setAberto] = useState(false); // dropdown aberto ou fechado
 
-
   useEffect(() => {
-    //dispara a action. Ela envia PRODUTOS_LOADING, faz o pedido à API e envia PRODUTOS_LOADED
-    const unsubProdutos = produtosStore.subscribe(() =>
-      setStateProdutos(produtosStore.getState())
-    );
-    carregarProdutos();
-    const unsubTipos = tiposStore.subscribe(() =>
-      setStateTipos(tiposStore.getState())
-    );
-    carregarTipos(); // fires the action*/
-    return () => {
-      unsubProdutos();
-      unsubTipos();
-    }; // pra nao ouvir mais o store
-  }, []);
+    carregarProdutos(dispatch);
+    carregarTipos(dispatch);
+  }, [dispatch]);
 
-  //so separa o objeto em <três variáveis para facilitar o uso
-  const { produtos, loading, error } = stateProdutos;
-  const { tipos, loadingTipos, errorTipos } = stateTipos;
 
   //se estiver a carregar mostra uma rodinha 
   if (loading || loadingTipos) return <ActivityIndicator style={styles.center} size="large" />;
-  
-  //mostra o erro se houver
-  if (error) return <Text style={styles.center}>Erro: {error}</Text>;
-  
-  //mostra o erro se houver
-  if (errorTipos) return <Text style={styles.center}>Erro: {errorTipos}</Text>;
+
+  if (error || errorTipos) {
+    return <Text style={styles.center}>Erro: {error || errorTipos}</Text>;
+  }
+
+  const tipoNome = tipos.find((t) => t._id === tipoSelecionado)?.tipo ?? 'Todos os tipos';
 
   const produtosFiltrados = tipoSelecionado
     ? produtos.filter((p) => getId(p.tipo) === tipoSelecionado)
     : produtos;
     
 
-  const escolher = (id, tipo) => {
+  const escolher = (id) => {
     setTipoSelecionado(id);
-    setTipoNome(tipo);
     setAberto(false);
   };
 
@@ -106,7 +90,7 @@ export default function ListaProdutos({ navigation }) {
         renderItem={({ item }) => ( // desenha o produto na lista. Quando clica vai para a tela de detalhes do produto
           <TouchableOpacity // significa que é clicável
             style={styles.item}
-            onPress={() => navigation.navigate('DetalheProduto', { produtos: item })} // envia o produto para a tela de detalhes
+            onPress={() => navigation.navigate('DetalheProduto', { produto: item })} // envia o produto para a tela de detalhes
           >
             <Text>{item.nome}</Text> {/* // é pra mostrar o nome do produto na lista */}
           </TouchableOpacity>

@@ -1,6 +1,6 @@
 import dispatcher from '../flux/dispatcher';
 import ActionTypes from '../flux/actionTypes';
-import { fetchHistorico } from '../api/historicoApi';
+import { fetchHistorico } from '../services/historicoApi';
 
 export async function carregarHistorico() {
   dispatcher.dispatch({ type: ActionTypes.HISTORICO_LOADING });

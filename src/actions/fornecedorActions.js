@@ -1,6 +1,6 @@
 import dispatcher from '../flux/dispatcher'
 import ActionTypes from '../flux/actionTypes';
-import { postFornecedor } from '../api/fornecedorApi'
+import { postFornecedor } from '../services/fornecedorApi'
 
 export async function adicionarFornecedor(nome){
   const nomeFornecedor = await postFornecedor(nome);

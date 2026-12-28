@@ -1,4 +1,4 @@
-import { BASE_URL, API_KEY } from '../docs/apikeys';
+import { BASE_URL, API_KEY } from '../config/apikeys';
 
 // POST: cria um novo documento na coleção "tipo" do RestDB
 export async function postTipo(nome) {

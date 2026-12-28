@@ -1,7 +1,6 @@
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import BemVindo from '../screens/bemVindo';
 import HomeScreen from '../screens/homeScreen';
 import CriarTipo from '../screens/criarTipo';
 import CriarFornecedor from "../screens/criarFornecedor";
@@ -20,7 +19,6 @@ export default function AppNavigator() {
           component={HomeScreen}
           options={{ headerShown: false }}
         />
-        {/*<Stack.Screen name="Home" component={HomeScreen} options={{ title: '' }} />*/}
         <Stack.Screen name="CriarTipo" component={CriarTipo} options={{title: '' }} />
         <Stack.Screen name="CriarFornecedor" component={CriarFornecedor} options={{title: '' }} />
         <Stack.Screen name="ListaProdutos" component={ListaProdutos} options={{title: ' ' }} />
