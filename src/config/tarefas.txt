@@ -1,12 +1,12 @@
 Apenas existe Dono, e ele consegue:
 
--ver produtos
+-ver produtos - feito
 -adicionar produtos
 -remover produtos
 
--adicionar tipo produto
+-adicionar tipo produto - feito
 
--adicionar fornecedor
+-adicionar fornecedor - feito
 
 -mover produto
 -historico produto

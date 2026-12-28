@@ -1,11 +1,13 @@
-import React, { useState } from 'react';
+import React, { useState, useContext } from 'react';
+import AppContext from '../context/AppContext';
 import {View, Text, StyleSheet, TextInput, Button, ActivityIndicator} from 'react-native';
-import { adicionarFornecedor } from '../actions/fornecedorActions';
+import { adicionarFornecedor } from '../context/actions/fornecedorActions';
 
 export default function CriarFornecedor() {
   const [nome, setNome] = useState('');
   const [saving, setSaving] = useState(false);
   const [mensagem, setMensagem] = useState(null); // { texto, erro }
+  const { dispatch } = useContext(AppContext);
 
   const guardar = async () => {
     const valor = nome.trim();
@@ -17,7 +19,7 @@ export default function CriarFornecedor() {
     setSaving(true);
     setMensagem(null);
     try {
-      await adicionarFornecedor(valor);
+      await adicionarFornecedor(valor, dispatch);
       setNome('');
       setMensagem({ texto: `Fornecedor "${valor}" criado.`, erro: false });
     } catch (e) {
