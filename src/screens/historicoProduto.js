@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import {
   View, Text, StyleSheet, FlatList, ActivityIndicator, TouchableOpacity,
 } from 'react-native';
-import historicoProdutosStore from '../store/historicoProdutosStore'; //guarda o estado da lista de produtos
-import { carregarHistorico } from '../actions/historicoActions'; //vai buscar ao api
+import AppContext from '../context/AppContext';
+import { carregarHistorico } from '../context/actions/historicoActions'; //vai buscar ao api
 
 // a relação pode vir como string, objeto ou array de objetos
 const getId = (valor) => {
@@ -14,19 +14,13 @@ const getId = (valor) => {
 export default function HistoricoProduto({ route }) {
     const { produto } = route.params;
 
-    const [state, setState] = useState(historicoProdutosStore.getState()); 
+    const {state, dispatch} = useContext(AppContext);
+    const {data: historico, loading, error} = state.historico;
 
-  useEffect(() => {
-    //dispara a action. Ela envia HISTORICO_LOADING, faz o pedido à API e envia HISTORICO_LOADED
-    const unsubscribe = historicoProdutosStore.subscribe(() => 
-      setState(historicoProdutosStore.getState())
-    );
-    carregarHistorico(); // fires the action
-    return unsubscribe; // pra nao ouvir mais o store
-  }, []);
+    useEffect(() => {
+      carregarHistorico(dispatch);
+    }, [dispatch]);
 
-  //so separa o objeto em três variáveis para facilitar o uso
-  const { historico, loading, error } = state;
 
   //se estiver a carregar mostra uma rodinha 
   if (loading) return <ActivityIndicator style={styles.center} size="large" />;
@@ -35,7 +29,7 @@ export default function HistoricoProduto({ route }) {
     
   const doProduto = historico.filter((item) => getId(item.produto) === produto._id);
 
-  //nao ta a funcionar :)
+
   return (
         <View style={styles.container}>
         <Text style={styles.title}>Historico Produto: {produto.nome}</Text>
