@@ -106,7 +106,7 @@ export default function ListaProdutos({ navigation }) {
         renderItem={({ item }) => ( // desenha o produto na lista. Quando clica vai para a tela de detalhes do produto
           <TouchableOpacity // significa que é clicável
             style={styles.item}
-            onPress={() => navigation.navigate('DetalheProduto', { produtos: item })} // envia o produto para a tela de detalhes
+            onPress={() => navigation.navigate('DetalheProduto', { produto: item })} // envia o produto para a tela de detalhes
           >
             <Text>{item.nome}</Text> {/* // é pra mostrar o nome do produto na lista */}
           </TouchableOpacity>
