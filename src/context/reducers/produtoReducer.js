@@ -12,7 +12,19 @@ export default function reducer(state, action) {
       return { ...state, produtos: { ...state.produtos, loading: false, error: action.payload.error } };
     case 'PRODUTOS_CREATED':
       return { ...state, produtos:{...state.produtos, data:[...state.produtos.data, action.payload.produtos]}}
-    default:
+    case 'PRODUTO_CREATED':
+      return {...state, produtos: { ...state.produtos, data: [...state.produtos.data, action.payload.produto] } };
+    case 'PRODUTO_UPDATED':
+      return {
+        ...state,
+        produtos: {
+          ...state.produtos,
+          data: state.produtos.data.map((p) =>
+          p._id === action.payload.id ? { ...p, ...action.payload.campos }: p
+          ),
+        },
+      };
+      default:
       return state;
   }
 }
