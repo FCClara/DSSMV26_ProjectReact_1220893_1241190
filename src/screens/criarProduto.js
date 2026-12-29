@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from 'react';
-import {ScrollView, Text, TextInput, StyleSheet, Button, Keyboard} from 'react-native';
+import {ScrollView, View, Text, TextInput, StyleSheet, Button, Keyboard, TouchableOpacity} from 'react-native';
 import AppContext from '../context/AppContext';
 import { adicionarProduto } from '../context/actions/produtosActions';
 import { carregarFornecedor } from '../context/actions/fornecedorActions';
@@ -14,6 +14,13 @@ export default function CriarProduto() {
     const [saving, setSaving] = useState(false);
     const [mensagem, setMensagem] = useState('');
 
+
+    const { data: tipos, loading: loadingTipos, error: errorTipos } = state.tipos;
+    const { data: fornecedores, loading: loadingFornecedores, error: errorFornecedores } = state.fornecedores;
+    
+    const [abertoTipo, setAbertoTipo] = useState(false);
+    const [abertoFornecedor, setAbertoFornecedor] = useState(false);
+    
     useEffect(() => {
         carregarTipos(dispatch);
         carregarFornecedor(dispatch);
@@ -53,6 +60,20 @@ export default function CriarProduto() {
         }
     };
 
+    const tipoNome = tipos.find((t) => t._id === form.tipo)?.tipo ?? 'Escolhe um tipo';
+
+    const escolherTipo = (id) => {
+        mudar('tipo')(id);
+        setAbertoTipo(false);        
+    };
+
+    const fornecedorNome = fornecedores.find((f) => f._id === form.fornecedor)?.nome ?? 'Escolhe um fornecedor';
+    
+    const escolherFornecedor = (id) => {
+        mudar('fornecedor')(id);
+        setAbertoFornecedor(false);        
+    };
+
     const campo = (chave, placeholder, keyboardType) => (
         <TextInput style={styles.input} placeholder={placeholder} keyboardType={keyboardType}
         value={form[chave]} onChangeText={mudar(chave)} />
@@ -70,9 +91,35 @@ export default function CriarProduto() {
             {campo('armazem', 'Quantidade no armazem', 'number-pad')}
             {campo('montra', 'Quantidade na montra', 'number-pad')}
             <Text>Tipo</Text>
-            {opcoes('tipo', state.tipos.data, 'tipo')}
+            <View style={styles.dropdownWrapper}>
+                <TouchableOpacity style={styles.dropdown} onPress={() => setAbertoTipo(!abertoTipo)}>
+                    <Text>{tipoNome} ▾</Text>
+                </TouchableOpacity>
+                {abertoTipo && (
+                    <View style={styles.opcoes}>
+                        {tipos.map((t) => (
+                            <TouchableOpacity key={t._id} style={styles.opcao} onPress={() => escolherTipo(t._id)}>
+                                <Text>{t.tipo}</Text>
+                            </TouchableOpacity>
+                        ))}
+                    </View>
+                )}
+            </View>
             <Text>Fornecedor</Text>
-            {opcoes('fornecedor', state.fornecedores.data, 'nome')}
+             <View style={styles.dropdownWrapper}>
+                <TouchableOpacity style={styles.dropdown} onPress={() => setAbertoFornecedor(!abertoFornecedor)}>
+                    <Text>{fornecedorNome} ▾</Text>
+                </TouchableOpacity>
+                {abertoFornecedor && (
+                    <View style={styles.opcoes}>
+                        {fornecedores.map((f) => (
+                            <TouchableOpacity key={f._id} style={styles.opcao} onPress={() => escolherFornecedor(f._id)}>
+                                <Text>{f.nome}</Text>
+                            </TouchableOpacity>
+                        ))}
+                    </View>
+                )}
+            </View>
             <Text>{state.tipos.error || state.fornecedores.error || mensagem}</Text>
             <Button title={saving ? 'A guardar...': 'Guardar'} onPress={guardar} disabled={saving}/>
         </ScrollView>
@@ -82,4 +129,30 @@ export default function CriarProduto() {
 const styles = StyleSheet.create({
   container: { padding: 16, gap: 8 },
   input: { borderWidth: 1, borderColor: '#ccc', borderRadius: 6, padding: 10 },
+  center: { flex: 1, textAlign: 'center', marginTop: 40 },
+  title: { fontSize: 24, fontWeight: 'bold', marginBottom: 16 },
+  dropdownWrapper: {
+  zIndex: 10,       // iOS: fica por cima da lista
+  marginBottom: 8,
+},
+dropdown: {
+  padding: 12,
+  borderWidth: 1,
+  borderColor: '#999',
+  borderRadius: 6,
+  backgroundColor: '#fff',
+},
+opcoes: {
+  right: 0,
+  zIndex: 10,
+  elevation: 5,         // Android: fica por cima da lista
+  backgroundColor: '#fff', // sem isto, a lista vê-se por trás
+  borderWidth: 1,
+  borderColor: '#ddd',
+  borderRadius: 6,
+  marginTop: 4,
+},
+  opcao: { padding: 12, borderBottomWidth: 1, borderColor: '#eee' },
+  item: { padding: 12, borderBottomWidth: 1, borderColor: '#ddd' },
+  vazio: { textAlign: 'center', marginTop: 24 },
 });
