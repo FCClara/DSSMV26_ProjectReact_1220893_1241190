@@ -18,3 +18,13 @@ export async function fetchProdutos() {
   }
   return response.json(); // RestDB returns an array
 }
+
+export async function postProduto(produto){
+  const response = await fetch(`${BASE_URL}/produto`, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json', 'x-apikey': API_KEY},
+    body: JSON.stringify(produto),
+  });
+  if(!response.ok) throw new Error(`Erro ${response.status}: ${await response.text()}`);
+  return response.json();
+}

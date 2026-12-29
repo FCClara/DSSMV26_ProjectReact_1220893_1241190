@@ -20,3 +20,11 @@ export async function postFornecedor(nome){
   }
   return response.json();
 }
+
+export async function fetchFornecedores() {
+  const response = await fetch(`${BASE_URL}/fornecedor`, {
+    headers: { 'x-apikey': API_KEY, 'cache-control': 'no-cache' },
+  });
+  if (!response.ok) throw new Error(`Erro ${response.status}: ${await response.text()}`);
+  return response.json();
+}
