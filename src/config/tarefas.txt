@@ -10,3 +10,26 @@ Apenas existe Dono, e ele consegue:
 
 -mover produto
 -historico produto
+
+ja ta feito:
+-criar tipo
+-criar fornecedor
+-criar produto (data de validade?)
+-ver historico(proprio ecra)
+-ver detalhes
+-lista de produtos
+    - filtro de tipo
+-mover produto
+
+falta:
+-lista preco
+-mudar preco
+-ver historico no ecra dos detalhes
+-adicionar ao historico quando move produto
+-data de validade
+-adicionar mais filtros
+    -ordem alfabetica?
+    -descendente ou ascendente da data validade
+    -descendente ou ascendente de stock no armazem
+-components
+-meter mais bonitinho
