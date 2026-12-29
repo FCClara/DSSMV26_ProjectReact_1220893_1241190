@@ -33,3 +33,4 @@ falta:
     -descendente ou ascendente de stock no armazem
 -components
 -meter mais bonitinho
+-n temos a mensagem direito a dizer o pq de dar erro

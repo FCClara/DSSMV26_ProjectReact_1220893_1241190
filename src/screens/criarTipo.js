@@ -1,8 +1,10 @@
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
 import { View, Text, StyleSheet, TextInput, Button, ActivityIndicator } from 'react-native';
-import { adicionarTipo } from '../actions/tipoActions'; // faz o POST à API
+import AppContext from '../context/AppContext';
+import { adicionarTipo } from '../context/actions/tiposActions'; // faz o POST à API
 
 export default function AdicionarTipo() {
+  const {dispatch} = useContext(AppContext);
   const [nome, setNome] = useState('');
   const [saving, setSaving] = useState(false);
   const [mensagem, setMensagem] = useState(null); // { texto, erro }
@@ -17,11 +19,17 @@ export default function AdicionarTipo() {
     setSaving(true);
     setMensagem(null);
     try {
-      await adicionarTipo(valor);
+      await adicionarTipo(valor, dispatch);
       setNome(''); // limpa o campo para poder adicionar outro
       setMensagem({ texto: `Tipo "${valor}" criado.`, erro: false });
     } catch (e) {
-      setMensagem({ texto: e.message, erro: true });
+      //quando ja existe, na mensagem tem um already exists, estou a usa-lo para identificar se é esse o erro
+      const duplicado = /already exists/i.test(e.mensagem);
+      //setMensagem({ texto: e.message, erro: true });
+      setMensagem({
+        texto: duplicado ? `o Tipo ${valor} já existe` : e.mensagem,
+        erro: true,
+      })
     } finally {
       setSaving(false);
     }

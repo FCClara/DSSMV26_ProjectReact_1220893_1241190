@@ -79,11 +79,6 @@ export default function CriarProduto() {
         value={form[chave]} onChangeText={mudar(chave)} />
     );
 
-    const opcoes = (chave, lista, etiqueta) => lista.map((item) => (
-    <Button key={item._id} title={`${form[chave] === item._id ? '✓ ' : ''}${item[etiqueta]}`}
-      onPress={() => mudar(chave)(item._id)} />
-    ));
-
     return(
         <ScrollView contentContainerStyle={styles.container}>
             {campo('nome', 'Nome')}
