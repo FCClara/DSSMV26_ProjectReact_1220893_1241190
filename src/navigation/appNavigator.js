@@ -9,6 +9,8 @@ import DetalheProduto from "../screens/detalhesProduto";
 import HistoricoProduto from "../screens/historicoProduto";
 import CriarProduto from "../screens/criarProduto"
 import MoverProduto from "../screens/moverProduto"
+import ListaPrecos from "../screens/listaPreco"
+import MudarPreco from "../screens/mudarPreco"
 
 const Stack = createNativeStackNavigator();
 
@@ -28,6 +30,8 @@ export default function AppNavigator() {
         <Stack.Screen name="HistoricoProduto" component={HistoricoProduto} options={{ title: '' }} />
         <Stack.Screen name="CriarProduto" component={CriarProduto} options={{title:''}} />
         <Stack.Screen name="MoverProduto" component={MoverProduto} options={{title: ''}} />
+        <Stack.Screen name="ListaPrecos" component={ListaPrecos} options={{title: ''}}/>
+        <Stack.Screen name="MudarPreco" component={MudarPreco} options={{title: ''}}/> 
       </Stack.Navigator>
     </NavigationContainer>
   );
