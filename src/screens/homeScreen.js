@@ -9,6 +9,7 @@ export default function HomeScreen({navigation}) {
       <Button title="Criar Fornecedor" onPress={() => navigation.navigate('CriarFornecedor')} />
       <Button title="Lista de Produtos" onPress={() => navigation.navigate('ListaProdutos')} />
       <Button title="Criar Produtos" onPress={()=> navigation.navigate('CriarProduto')} />
+      <Button title="Mover Produtos" onPress={()=> navigation.navigate('MoverProduto')} />
     </View>
   );
 }
