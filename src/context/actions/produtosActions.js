@@ -4,12 +4,14 @@ import {
   fetchProduto,
   patchProduto,
 } from '../../services/produtosApi';
+import { postHistorico } from '../../services/historicoApi';
 
 const produtosLoading = () => ({ type: 'PRODUTOS_LOADING' });
 const produtosLoaded = data => ({ type: 'PRODUTOS_LOADED', payload: { data } });
 const produtosError = error => ({ type: 'PRODUTOS_ERROR', payload: { error } });
 const produtoCreated = produto => ({ type: 'PRODUTO_CREATED', payload: { produto }, });
 const produtoUpdated = (id, campos) => ({ type: 'PRODUTO_UPDATED', payload: { id, campos }, });
+const descricoes = {ENTRADA: 'Fornecedor -> Armazem', REPOR: 'Armazem -> Montra', LIXO: 'Montra -> Lixo'};
 
 export async function carregarProdutos(dispatch) {
   dispatch(produtosLoading());
@@ -58,4 +60,16 @@ export async function moverProduto(id, movimento, quantidade, dispatch) {
   const campos = calcularMovimento(atual, movimento, quantidade);
   await patchProduto(id, campos);
   dispatch(produtoUpdated(id, campos));
+
+  try {
+    await postHistorico({
+      produto: [id],
+      quantidade,
+      descricao: descricoes[movimento],
+    });
+    return true;
+  } catch (e) {
+    console.log('Erro ao fazrer historico', e);
+    return false;
+  }
 }

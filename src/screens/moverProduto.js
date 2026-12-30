@@ -33,8 +33,12 @@ export default function MoverProduto() {
     setSaving(true);
     setMensagem(null);
     try {
-      await moverProduto(idSelecionado, movimento, quantidade, dispatch);
-      setMensagem({ texto: 'Stock atualizado.', erro: false });
+      const registado = await moverProduto(idSelecionado, movimento, quantidade, dispatch);
+      setMensagem(
+        registado
+          ? { texto: 'Stock atualizado.', erro: false }
+          : { texto: 'Stock atualizado, mas o histórico não foi registado.', erro: true, },
+      );
       return true;
     } catch (e) {
       setMensagem({ texto: e.message, erro: true });

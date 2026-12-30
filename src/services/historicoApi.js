@@ -18,3 +18,14 @@ export async function fetchHistorico() {
   }
   return response.json(); // RestDB returns an array
 }
+
+export async function postHistorico(registo) {
+  const response = await fetch(`${BASE_URL}/historico`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-apikey': API_KEY },
+    body: JSON.stringify(registo),
+  });
+  if (!response.ok)
+    throw new Error(`Erro ${response.status}: ${await response.text()}`);
+  return response.json();
+}
