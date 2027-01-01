@@ -1,0 +1,8 @@
+@startuml SSD_UC4
+autonumber "0:"
+actor ":Dono" as D
+participant ":Sistema" as S
+
+D -> S : pede a lista de produtos
+S -->> D : mostra a lista de produtos
+@enduml

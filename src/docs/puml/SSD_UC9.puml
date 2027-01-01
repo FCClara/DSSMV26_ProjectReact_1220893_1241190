@@ -1,0 +1,13 @@
+@startuml SSD_UC9
+autonumber "0:"
+actor ":Dono" as D
+participant ":Sistema" as S
+
+D -> S : pede para mover produtos
+S -->> D : mostra a lista de produtos
+D -> S : seleciona um produto
+S -->> D : mostra as quantidades no armazém e na montra e as opções de movimento
+D -> S : insere a quantidade em "Fornecedor -> Armazém" e confirma
+S -->> D : mostra a nova quantidade no armazém
+S -->> D : informa que o stock foi atualizado
+@enduml

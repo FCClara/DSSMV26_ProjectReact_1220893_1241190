@@ -1,0 +1,13 @@
+@startuml SSD_UC3
+autonumber "0:"
+actor ":Dono" as D
+participant ":Sistema" as S
+
+D -> S : pede para criar produto
+S -->> D : solicita os dados (nome, preço, quantidades, tipo, fornecedor)
+D -> S : insere o nome, o preço e as quantidades
+D -> S : seleciona o tipo
+D -> S : seleciona o fornecedor
+D -> S : guarda
+S -->> D : informa que o produto foi criado
+@enduml

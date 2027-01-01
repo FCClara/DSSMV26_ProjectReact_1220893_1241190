@@ -1,0 +1,10 @@
+@startuml SSD_UC2
+autonumber "0:"
+actor ":Dono" as D
+participant ":Sistema" as S
+
+D -> S : pede para criar fornecedor
+S -->> D : solicita o nome do fornecedor
+D -> S : insere o nome e guarda
+S -->> D : informa que o fornecedor foi criado
+@enduml

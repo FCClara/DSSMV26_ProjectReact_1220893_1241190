@@ -1,0 +1,10 @@
+@startuml SSD_UC6
+autonumber "0:"
+actor ":Dono" as D
+participant ":Sistema" as S
+
+D -> S : pede a lista de produtos
+S -->> D : mostra a lista de produtos
+D -> S : seleciona um produto
+S -->> D : mostra nome, tipo, preço, quantidades e fornecedor
+@enduml

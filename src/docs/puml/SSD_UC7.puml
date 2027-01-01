@@ -1,0 +1,12 @@
+@startuml SSD_UC7
+autonumber "0:"
+actor ":Dono" as D
+participant ":Sistema" as S
+
+D -> S : pede a lista de produtos
+S -->> D : mostra a lista de produtos
+D -> S : seleciona um produto
+S -->> D : mostra os detalhes do produto
+D -> S : pede o histórico
+S -->> D : mostra a descrição e a quantidade de cada movimento
+@enduml

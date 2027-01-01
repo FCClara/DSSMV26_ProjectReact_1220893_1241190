@@ -1,0 +1,10 @@
+@startuml SSD_UC1
+autonumber "0:"
+actor ":Dono" as D
+participant ":Sistema" as S
+
+D -> S : pede para criar tipo de produto
+S -->> D : solicita o nome do tipo de produto
+D -> S : insere o nome e guarda
+S -->> D : informa que o tipo de produto foi criado
+@enduml

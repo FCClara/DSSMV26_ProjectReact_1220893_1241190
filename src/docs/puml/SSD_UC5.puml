@@ -1,0 +1,12 @@
+@startuml SSD_UC5
+autonumber "0:"
+actor ":Dono" as D
+participant ":Sistema" as S
+
+D -> S : pede a lista de produtos
+S -->> D : mostra a lista de produtos
+D -> S : abre o filtro de tipo
+S -->> D : mostra os tipos e a opção "Todos os tipos"
+D -> S : seleciona uma opção
+S -->> D : mostra os produtos filtrados
+@enduml

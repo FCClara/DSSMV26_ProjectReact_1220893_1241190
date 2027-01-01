@@ -1,0 +1,8 @@
+@startuml SSD_UC8
+autonumber "0:"
+actor ":Dono" as D
+participant ":Sistema" as S
+
+D -> S : pede a lista de preços
+S -->> D : mostra o nome e o preço de cada produto
+@enduml
