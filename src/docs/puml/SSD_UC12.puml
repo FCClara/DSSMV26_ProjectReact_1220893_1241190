@@ -1,0 +1,12 @@
+@startuml SSD_UC12
+autonumber "0:"
+actor ":Dono" as D
+participant ":Sistema" as S
+
+D -> S : pede a lista de preços
+S -->> D : mostra o nome e o preço de cada produto
+D -> S : seleciona um produto
+S -->> D : mostra o preço atual e solicita o novo preço
+D -> S : insere o novo preço e guarda
+S -->> D : informa que o preço foi atualizado
+@enduml
